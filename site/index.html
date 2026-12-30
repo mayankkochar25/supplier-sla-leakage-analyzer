@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supplier SLA Penalty &amp; Working-Capital Leakage Analyzer</title>
+  <meta name="description" content="End-to-end Business Analyst portfolio project quantifying supplier SLA penalties, expedite freight, and working-capital leakage using Python, SQL (3-CTE views), and an interactive web dashboard." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Header / Navigation Bar -->
+    <header class="topbar" role="banner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">SLA</span>
+        <div>
+          <p class="brand-title">Supplier SLA Leakage Analyzer</p>
+          <p class="brand-sub">Business Analyst Case Study &middot; Python + SQL (3-CTE)</p>
+        </div>
+      </div>
+      <nav class="topbar-actions" aria-label="Primary actions">
+        <span class="synthetic-pill" title="Generated with numpy default_rng(42)">SYNTHETIC &middot; SEED 42</span>
+        <button id="themeToggle" class="btn btn-secondary" type="button" aria-pressed="false" aria-label="Toggle dark mode">
+          <span class="btn-icon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Dark mode</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Layered Frame Hero (emostyleskill-inspired outer/inner framing + clean readability) -->
+    <section class="frame-outer hero-frame" aria-labelledby="hero-heading">
+      <div class="frame-inner hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-heading">Turning late deliveries into <mark>measurable cash recovery</mark>.</h1>
+          <p class="hero-lead">
+            An omnichannel distributor shipped 8,177 clean purchase orders across 14 suppliers and 4 distribution centers in 2025—yet weak SLA enforcement and volatile international lanes leaked over <strong id="heroLeakage">$1.11M</strong>.
+          </p>
+          <div class="hero-meta">
+            <a class="btn btn-primary" href="#scorecard">Explore supplier risk</a>
+            <a class="btn btn-secondary" href="#recommendations">View action plan</a>
+            <button class="btn btn-ghost" type="button" disabled title="Live ERP sync is intentionally out of scope for v1 MVP">ERP sync (v2)</button>
+          </div>
+        </div>
+
+        <!-- Mini Interactive Stakeholder Brief (inspired by .ipad / .chat / .bubble / .bubble2) -->
+        <aside class="brief-device" aria-label="Interactive Stakeholder Brief">
+          <div class="brief-bezel">
+            <div class="brief-header">
+              <span class="brief-dot" aria-hidden="true"></span>
+              <span>Stakeholder Q&amp;A Brief</span>
+            </div>
+            <div id="chatLog" class="brief-chat" role="log" aria-live="polite">
+              <div class="bubble bubble-in">
+                Pick a stakeholder question below to see the data-backed answer.
+              </div>
+            </div>
+            <div class="brief-prompts" role="group" aria-label="Stakeholder questions">
+              <button class="prompt-btn" type="button" data-q="finance">Finance: Where is cash leaking?</button>
+              <button class="prompt-btn" type="button" data-q="procurement">Procurement: Who needs action first?</button>
+              <button class="prompt-btn" type="button" data-q="ops">Ops: When do delays peak?</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Synthetic Data Banner -->
+    <div class="notice-bar" role="note">
+      <strong>Dataset Notice:</strong> All figures below are computed from a reproducible <strong>SYNTHETIC</strong> dataset (<code>seed=42</code>, 8,442 raw POs &rarr; 8,177 clean delivered POs after removing 42 duplicates, 140 in-transit, 65 cancelled, and 18 invalid date anomalies).
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="section" aria-labelledby="kpi-heading">
+      <div class="section-head">
+        <h2 id="kpi-heading">Executive KPIs</h2>
+        <p class="section-sub">Jan 2025 – Dec 2025 &middot; Clean Delivered Purchase Orders</p>
+      </div>
+      <div id="kpiGrid" class="kpi-grid">
+        <article class="kpi-card"><span class="kpi-label">Loading metrics…</span></article>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="section chart-grid" aria-label="Financial leakage visuals">
+      <article class="frame-outer panel">
+        <div class="frame-inner panel-inner">
+          <div class="panel-head">
+            <h3>Monthly Financial Leakage Trend</h3>
+            <span class="panel-tag">USD / Month</span>
+          </div>
+          <p class="panel-desc">Total leakage (unrecovered SLA penalties + expedite freight + stockout margin loss) spikes during Q3/Q4 peak congestion.</p>
+          <div id="monthlyChart" class="chart-box" role="img" aria-label="Bar chart of monthly financial leakage in USD"></div>
+        </div>
+      </article>
+
+      <article class="frame-outer panel">
+        <div class="frame-inner panel-inner">
+          <div class="panel-head">
+            <h3>Leakage Composition</h3>
+            <span class="panel-tag">By Cost Driver</span>
+          </div>
+          <p class="panel-desc">Contracted penalties left unclaimed make up a massive, immediately recoverable slice of total leakage.</p>
+          <div id="breakdownChart" class="chart-box" role="img" aria-label="Breakdown of financial leakage by cost driver"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Supplier Risk Scorecard -->
+    <section id="scorecard" class="section" aria-labelledby="scorecard-heading">
+      <div class="section-head scorecard-head">
+        <div>
+          <h2 id="scorecard-heading">Supplier SLA &amp; Risk Scorecard</h2>
+          <p class="section-sub">Powered by SQLite 3-CTE reporting view (<code>vw_supplier_sla_report</code>).</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter suppliers by risk tier">
+          <button class="btn btn-filter active" type="button" data-tier="All">All</button>
+          <button class="btn btn-filter" type="button" data-tier="Critical">Critical</button>
+          <button class="btn btn-filter" type="button" data-tier="Watchlist">Watchlist</button>
+          <button class="btn btn-filter" type="button" data-tier="Healthy">Healthy</button>
+        </div>
+      </div>
+
+      <div class="frame-outer table-frame">
+        <div class="frame-inner table-inner">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Supplier</th>
+                  <th>Tier / Region</th>
+                  <th class="num">POs</th>
+                  <th class="num">OTIF %</th>
+                  <th class="num">Avg Delay</th>
+                  <th class="num">Unrecovered SLA</th>
+                  <th class="num">Total Leakage</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="supplierBody">
+                <tr><td colspan="8" class="empty-cell">Loading supplier scorecard…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Defect Reasons & Top Lanes -->
+    <section class="section chart-grid" aria-label="Defect and lane diagnostics">
+      <article class="frame-outer panel">
+        <div class="frame-inner panel-inner">
+          <div class="panel-head">
+            <h3>Defect Drivers</h3>
+            <span class="panel-tag">Units Rejected</span>
+          </div>
+          <p class="panel-desc">Missing ERP defect codes were imputed to <code>Unspecified</code> during Python cleaning so quality rollups stay complete.</p>
+          <div id="defectChart" class="chart-box"></div>
+        </div>
+      </article>
+
+      <article class="frame-outer panel">
+        <div class="frame-inner panel-inner">
+          <div class="panel-head">
+            <h3>Highest-Leakage Lanes</h3>
+            <span class="panel-tag">Region &rarr; DC</span>
+          </div>
+          <p class="panel-desc">Top 5 supplier-region to warehouse corridors ranked by total leakage dollars.</p>
+          <div id="laneList" class="lane-list"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Recommendations & Methodology -->
+    <section id="recommendations" class="section" aria-labelledby="rec-heading">
+      <div class="section-head">
+        <h2 id="rec-heading">Recommendations &amp; Impact Plan</h2>
+        <p class="section-sub">Concrete actions tied to measurable KPIs and post-change review cadence.</p>
+      </div>
+      <div class="rec-grid">
+        <article class="rec-card">
+          <span class="rec-priority p1">P1 &middot; Finance / AP</span>
+          <h3>Automate SLA Penalty Deductions</h3>
+          <p>Trigger automatic credit notes at 3-way invoice match whenever <code>delay_days &gt; 0</code>. Reclaims 80%+ of unclaimed credits (~$250K–$330K/yr).</p>
+        </article>
+        <article class="rec-card">
+          <span class="rec-priority p2">P2 &middot; Procurement</span>
+          <h3>Dual-Source Critical A-Class SKUs</h3>
+          <p>Shift 20–30% of volume from highest-variance APAC suppliers to domestic/regional backups to cut expedite freight by 25–35%.</p>
+        </article>
+        <article class="rec-card">
+          <span class="rec-priority p3">P3 &middot; Supply Chain Ops</span>
+          <h3>Pull Forward Q3/Q4 Orders</h3>
+          <p>Release peak-season international POs 7–10 days early ahead of Sept–Nov congestion to stabilize OTIF and safety-stock buffers.</p>
+        </article>
+        <article class="rec-card">
+          <span class="rec-priority p4">P4 &middot; Warehouse Ops</span>
+          <h3>Enforce Defect Reason Codes</h3>
+          <p>Make <code>defect_reason</code> mandatory on receiving discrepancies so vendor quality claims have audit-ready documentation.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>Built as an unguided entry-level <strong>Business Analyst</strong> portfolio project. Dataset is <strong>SYNTHETIC</strong> (<code>seed=42</code>).</p>
+      <p>Stack: Python (<code>pandas</code>, <code>numpy</code>) &middot; SQLite (3-CTE reporting views) &middot; Static HTML/CSS/JS (GitHub Pages ready).</p>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

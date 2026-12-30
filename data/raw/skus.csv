@@ -1,0 +1,121 @@
+sku_id,category,unit_cost,gross_margin_pct,abc_class
+SKU-001,Fasteners,10.32,0.298,A
+SKU-002,Electronics,86.03,0.458,A
+SKU-003,Hydraulics,35.49,0.328,A
+SKU-004,Packaging,5.07,0.267,A
+SKU-005,Motors & Valves,78.55,0.406,A
+SKU-006,Plastics & Rubber,16.05,0.341,A
+SKU-007,Fasteners,9.66,0.385,A
+SKU-008,Electronics,69.09,0.386,A
+SKU-009,Hydraulics,47.64,0.342,A
+SKU-010,Packaging,5.24,0.278,A
+SKU-011,Motors & Valves,114.46,0.413,A
+SKU-012,Plastics & Rubber,21.98,0.304,A
+SKU-013,Fasteners,10.34,0.326,A
+SKU-014,Electronics,70.04,0.435,A
+SKU-015,Hydraulics,37.07,0.397,A
+SKU-016,Packaging,5.03,0.264,A
+SKU-017,Motors & Valves,89.82,0.407,A
+SKU-018,Plastics & Rubber,17.02,0.355,A
+SKU-019,Fasteners,7.04,0.306,A
+SKU-020,Electronics,60.26,0.446,A
+SKU-021,Hydraulics,44.54,0.402,A
+SKU-022,Packaging,5.25,0.289,A
+SKU-023,Motors & Valves,93.34,0.449,A
+SKU-024,Plastics & Rubber,19.13,0.319,A
+SKU-025,Fasteners,7.39,0.343,B
+SKU-026,Electronics,83.11,0.445,B
+SKU-027,Hydraulics,51.62,0.367,B
+SKU-028,Packaging,4.31,0.254,B
+SKU-029,Motors & Valves,79.22,0.5,B
+SKU-030,Plastics & Rubber,18.99,0.349,B
+SKU-031,Fasteners,9.26,0.327,B
+SKU-032,Electronics,76.9,0.443,B
+SKU-033,Hydraulics,47.76,0.412,B
+SKU-034,Packaging,3.23,0.262,B
+SKU-035,Motors & Valves,83.48,0.432,B
+SKU-036,Plastics & Rubber,20.82,0.265,B
+SKU-037,Fasteners,6.67,0.36,B
+SKU-038,Electronics,62.98,0.448,B
+SKU-039,Hydraulics,47.71,0.386,B
+SKU-040,Packaging,4.82,0.268,B
+SKU-041,Motors & Valves,117.65,0.414,B
+SKU-042,Plastics & Rubber,12.6,0.295,B
+SKU-043,Fasteners,10.06,0.359,B
+SKU-044,Electronics,57.58,0.42,B
+SKU-045,Hydraulics,37.02,0.398,B
+SKU-046,Packaging,4.27,0.276,B
+SKU-047,Motors & Valves,88.44,0.437,B
+SKU-048,Plastics & Rubber,15.96,0.252,B
+SKU-049,Fasteners,6.98,0.3,B
+SKU-050,Electronics,88.07,0.384,B
+SKU-051,Hydraulics,40.02,0.432,B
+SKU-052,Packaging,5.11,0.31,B
+SKU-053,Motors & Valves,96.86,0.432,B
+SKU-054,Plastics & Rubber,13.33,0.296,B
+SKU-055,Fasteners,8.7,0.271,B
+SKU-056,Electronics,63.48,0.43,B
+SKU-057,Hydraulics,37.67,0.322,B
+SKU-058,Packaging,5.06,0.259,B
+SKU-059,Motors & Valves,95.88,0.441,B
+SKU-060,Plastics & Rubber,18.16,0.3,B
+SKU-061,Fasteners,6.81,0.347,B
+SKU-062,Electronics,52.7,0.474,B
+SKU-063,Hydraulics,41.71,0.394,B
+SKU-064,Packaging,3.41,0.232,B
+SKU-065,Motors & Valves,80.97,0.403,B
+SKU-066,Plastics & Rubber,18.13,0.255,B
+SKU-067,Fasteners,9.39,0.331,C
+SKU-068,Electronics,90.11,0.379,C
+SKU-069,Hydraulics,53.66,0.414,C
+SKU-070,Packaging,4.38,0.397,C
+SKU-071,Motors & Valves,124.71,0.4,C
+SKU-072,Plastics & Rubber,17.06,0.321,C
+SKU-073,Fasteners,8.07,0.323,C
+SKU-074,Electronics,68.91,0.414,C
+SKU-075,Hydraulics,54.81,0.386,C
+SKU-076,Packaging,3.5,0.239,C
+SKU-077,Motors & Valves,77.44,0.421,C
+SKU-078,Plastics & Rubber,15.16,0.321,C
+SKU-079,Fasteners,10.08,0.345,C
+SKU-080,Electronics,55.4,0.4,C
+SKU-081,Hydraulics,39.08,0.341,C
+SKU-082,Packaging,4.55,0.365,C
+SKU-083,Motors & Valves,118.55,0.474,C
+SKU-084,Plastics & Rubber,15.51,0.347,C
+SKU-085,Fasteners,7.86,0.334,C
+SKU-086,Electronics,61.44,0.394,C
+SKU-087,Hydraulics,37.35,0.362,C
+SKU-088,Packaging,4.25,0.229,C
+SKU-089,Motors & Valves,122.08,0.503,C
+SKU-090,Plastics & Rubber,21.19,0.305,C
+SKU-091,Fasteners,9.02,0.392,C
+SKU-092,Electronics,82.5,0.404,C
+SKU-093,Hydraulics,42.86,0.397,C
+SKU-094,Packaging,5.03,0.287,C
+SKU-095,Motors & Valves,124.65,0.385,C
+SKU-096,Plastics & Rubber,13.59,0.379,C
+SKU-097,Fasteners,7.16,0.325,C
+SKU-098,Electronics,75.45,0.376,C
+SKU-099,Hydraulics,41.19,0.406,C
+SKU-100,Packaging,5.6,0.28,C
+SKU-101,Motors & Valves,79.45,0.454,C
+SKU-102,Plastics & Rubber,14.65,0.314,C
+SKU-103,Fasteners,9.83,0.258,C
+SKU-104,Electronics,71.66,0.386,C
+SKU-105,Hydraulics,48.34,0.345,C
+SKU-106,Packaging,5.18,0.317,C
+SKU-107,Motors & Valves,113.37,0.441,C
+SKU-108,Plastics & Rubber,13.6,0.33,C
+SKU-109,Fasteners,8.4,0.327,C
+SKU-110,Electronics,70.93,0.442,C
+SKU-111,Hydraulics,58.23,0.374,C
+SKU-112,Packaging,5.48,0.271,C
+SKU-113,Motors & Valves,102.9,0.447,C
+SKU-114,Plastics & Rubber,13.42,0.314,C
+SKU-115,Fasteners,8.51,0.441,C
+SKU-116,Electronics,75.32,0.386,C
+SKU-117,Hydraulics,54.24,0.321,C
+SKU-118,Packaging,5.13,0.293,C
+SKU-119,Motors & Valves,77.47,0.411,C
+SKU-120,Plastics & Rubber,20.26,0.224,C

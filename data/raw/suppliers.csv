@@ -1,0 +1,15 @@
+supplier_id,supplier_name,supplier_tier,region,promised_lead_days,sla_penalty_pct_per_week,target_otif,base_defect_rate,delay_mean_days,delay_std_days
+SUP-01,Apex Industrial Components,International,APAC,18,0.035,0.92,0.012,1.35,4.2
+SUP-02,Meridian Fasteners Ltd,Domestic,Midwest,6,0.02,0.95,0.008,0.95,1.8
+SUP-03,Nordic Precision GmbH,International,EMEA,14,0.03,0.94,0.007,1.15,2.5
+SUP-04,Pacific Rim Plastics,International,APAC,21,0.04,0.9,0.025,1.6,6.8
+SUP-05,Heartland Packaging Co,Domestic,South,5,0.015,0.96,0.005,0.8,1.1
+SUP-06,Delta Electronics Corp,International,APAC,16,0.045,0.92,0.028,1.55,7.2
+SUP-07,Summit Alloy Works,Domestic,Northeast,7,0.025,0.94,0.01,1.0,2.0
+SUP-08,Veridian Coatings Inc,Regional,West,8,0.02,0.93,0.014,1.1,2.9
+SUP-09,Iberia Valve Systems,International,EMEA,15,0.035,0.91,0.019,1.4,4.6
+SUP-10,Great Lakes Hydraulics,Domestic,Midwest,6,0.02,0.95,0.009,0.9,1.5
+SUP-11,Cascade Thermal Supply,Regional,West,9,0.025,0.92,0.016,1.25,3.4
+SUP-12,Vanguard Cable & Wire,Domestic,South,5,0.018,0.95,0.006,0.85,1.3
+SUP-13,Southern Cross Motors,International,APAC,20,0.05,0.9,0.031,1.75,8.1
+SUP-14,Keystone Rubber Goods,Domestic,Northeast,7,0.022,0.94,0.011,1.05,2.2

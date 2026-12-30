@@ -1,0 +1,5 @@
+warehouse_id,warehouse_name,region,annual_carrying_cost_rate
+WH-E,Newark East DC,Northeast,0.24
+WH-M,Chicago Midwest DC,Midwest,0.22
+WH-S,Dallas South DC,South,0.21
+WH-W,Reno West DC,West,0.23

@@ -1,0 +1,5 @@
+# 30–60 Second Interview Pitch
+
+> "I built the **Supplier SLA Penalty & Working-Capital Leakage Analyzer** to move beyond generic logistics dashboards and connect delivery reliability directly to dollars lost. Using a reproducible synthetic dataset of 8,442 purchase orders across 14 suppliers and 4 warehouses, I cleaned real-world ERP edge cases—duplicates, in-transit `NA`s, and negative lead-time anomalies—in Python (`pandas`), then built modular **3-CTE SQL reporting views** in SQLite to score suppliers by OTIF, defect rate, and financial leakage.
+>
+> The analysis uncovered **$1.11M in total financial leakage**—including **$414K in unrecovered SLA penalties** that were already contracted but left unclaimed due to manual AP workflows—plus **$100.5K in excess safety-stock carrying cost**. I recommended automating SLA credit deductions at invoice match, dual-sourcing critical high-variance SKUs, and pulling Q3/Q4 international orders forward ahead of peak congestion. Everything is documented with an interactive GitHub Pages dashboard and a clear post-change KPI plan."
